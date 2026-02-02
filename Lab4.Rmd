@@ -1,0 +1,161 @@
+---
+title: "Lab4 - Telling a Story"
+author: "Owen Coelho"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width = 8,
+  fig.height = 6
+)
+```
+
+# Introduction
+This lab will use two datasets from the R framework. The purpose of this exercise is to practice creating questions based on datasets that can be effectively visualized using exploratory data analysis (EDA).
+
+# Edgar Anderson's Iris Data
+
+## Which iris species is physically the largest overall?
+Some iris’ of a species might differ, which special has the largest average sepal length.
+
+- Mark type: Boxplot
+- X-axis: Species (categorical)
+- Y-axis: Sepal length (quantitative, ratio scale)
+- Channels: y-pos → sepal length, x-pos → species category, box height → variability within species
+
+```{r , eval=TRUE}
+source("IrisPlt1.R")
+```
+
+Using the visualization Iris virginica has the largest average sepal length as indicated by the highest median and overall distribution among the three species. Iris versicolor shows intermediate sepal lengths and Iris setosa has the smallest sepal lengths on average.
+
+## Which flower measurements best separate the three species?
+What measurement would be picked to determine species, if only one could be picked. Is there a non-overlapping measurement.
+
+- Mark type: Bars
+- Faceting: One panel per measurement
+- X-axis: Measurement value (quantitative, ratio)
+- Y-axis: Frequency (quantitative)
+- Channels: color hue → species, position → measurement magnitude
+
+## How strongly are flower traits related, and does this relationship differ by species?
+Does having a longer sepal mean bigger petals and is this the same for other species.
+
+- Mark type: Points (scatterplot)
+- X-axis: Sepal length (quantitative, ratio)
+- Y-axis: Petal length (quantitative, ratio)
+- channels: position (x, y) → relationship between traits, color hue → species (categorical)
+
+## Can we predict species using only measurements?
+How accurately can a species be classified using measurements.
+
+- Mark type: tiles (confusion matrix heatmap)
+- X-axis: Predicted species (categorical)
+- Y-axis: True species (categorical)
+- Channels: color intensity → count (quantitative), position → classification outcome
+
+## Do iris species form natural clusters without knowing species labels using PCA?
+Would data from each species naturally group together without know the species.
+
+- Mark type: Points (PCA scatterplot)
+- X-axis: Principal Component 1 (quantitative, interval)
+- Y-axis: Principal Component 2 (quantitative, interval)
+- Channels: position → similarity of multivariate measurements, color hue → species (categorical)
+
+```{r , eval=TRUE}
+source("IrisPlt2.R")
+```
+
+The PCA scatterplot shows that iris species form natural clusters based solely on their morphological measurements. Setosa forms the most distinct and well separated cluster while versicolor and verginica show some overlap, although they are recognizable groups.
+
+## Additional Story: Are some iris species more morphologically variable than others?
+A conservationist or researcher might ask this because higher trait variability can suggest greater adaptability to changing environments or or higher resilience to stressors.
+
+- Mark type: Boxplots 
+- X-axis: Species (categorical)
+- Y-axis: Petal Length (quantitative, ratio)
+- Channels: y-pos → trait magnitude, box height → variability within species
+
+```{r , eval=TRUE}
+source("IrisPlt3.R")
+```
+
+The visualization shows clear differences in morphological variability among species. Setosa exhibits very low variability in petal length indicated by its narrow box and short whiskers. Versicolor shows moderate variability, while Virginica displays the greatest variability with the widest interquantile range and longest whiskers. This would all suggest that virginica has the most diverse petal lengths and setosa in comparatively uniform.
+
+# Carbon Dioxide Uptake in Grass Plants
+
+## Does CO₂ uptake increase with CO₂ concentration?
+As CO₂ concentration rises, do grass plants absorb more CO₂.
+
+- Mark type: Points (scatterplot) with smoothed trend lines
+- X-axis: CO₂ concentration (quantitative, ratio)
+- Y-axis: CO₂ uptake (quantitative, ratio)
+- Channels: position (x, y) → relationship strength, color hue → region, Line slope → overall uptake
+
+```{r , eval=TRUE}
+source("CO2Plt1.R")
+```
+
+CO₂ uptake generally increases with increasing CO₂ concentrations for plants from both regions. The smoothed trend lines show a strong rise in uptake at lower concentrations followed by leveling off at higher concentrations.
+
+## Do chilled plants take up less CO₂ than non-chilled plants?
+Does cold exposure reduce a plant’s ability to absorb CO₂
+
+- Mark type: Boxplots
+- X-axis: Plant type, chilled vs nonchilled (categorical)
+- Y-axis: CO₂ uptake (quantitative, ratio)
+- Channel: y-pos → magnitude, box height → variability
+
+## Do plants from different regions respond differently to increasing CO₂?
+Do Quebec and Mississippi plants show different uptake responses as CO₂ concentration increases
+
+- Mark type: Lines + points
+- X-axis: CO₂ concentration (quantitative, ratio)
+- Y-axis: CO₂ uptake (quantitative, ratio)
+- Channels: color hue → treatment region, line slope → rate of response
+
+## How much variation exists between individual plants?
+Are differences in CO₂ uptake driven more by treatment or by individual plant variation.
+
+- Mark type: Points
+- X-axis: Plant ID (categorical)
+- Y-axis: CO₂ uptake (quantitative, ratio)
+- Channels: position → magnitude, color hue → treatment
+
+## Do plant types form distinct response patterns across multiple variables?
+Do chilled and nonchilled plants form distinct groups when considering uptake across concentrations.
+
+- Mark type: Points (PCA scatterplot)
+- X-axis: Principal Component 1 (quantitative, interval)
+- Y-axis: Principal Component 2 (quantitative, interval)
+- Channels: position → classification outcome, color hue → region (categorical), shape → treatment (categorical)
+
+```{r , eval=TRUE}
+source("CO2Plt2.R")
+```
+
+The PCA scatterplot shows clear structure in multivariate uptake responses. Plants tend to separate along PC1 with Mississippi plants clustering toward higher PC1 values and Quebec plants clustering toward lower PC1 values indicating regional differences in overall uptake. Chilled and non-chilled plants show partial separation but also overlap suggesting that chilling influences uptake patterns but does not fully define clusters by itself.
+
+## Additional Story: Does chilling reduce not just average CO₂ uptake, but also the plants’ responsiveness to increasing CO₂?
+A conservationist or climate researcher would care about whether cold stress lowers overall CO₂ uptake.
+
+- Mark types: points with smoothed trend lines
+- X-axis: CO₂ concentration (quantitative, ratio)
+- Y-axis: CO₂ uptake (quantitative, ratio scale)
+- Channels: position (x, y) → magnitude, color → region, slope of line → responsiveness CO₂
+
+```{r , eval=TRUE}
+source("CO2Plt3.R")
+```
+
+The plot shows that chilled plants exhibit both lower overall CO₂ uptake and a reduced responsiveness to increasing CO₂ concentration. Non-chilled plants from both regions show a steep initial increase in uptake as CO₂ concentrations rise followed by gradual leveling off at higher CO₂ concentrations. Chilled plants show flatter trend lines indicating weaker increase in uptake as CO₂ concentrations increase.
